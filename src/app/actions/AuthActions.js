@@ -22,3 +22,16 @@ export async function iniciarSesion(formData) {
   revalidatePath('/', 'layout')
   redirect(formData.destino || '/productos')
 }
+
+export async function cerrarSesion() {
+  const supabase = await createClient()
+  const { error } = await supabase.auth.signOut()
+
+  if (error) {
+    console.error('Error al cerrar sesión:', error.message)
+    throw new Error('No se pudo cerrar la sesión. Inténtalo de nuevo.')
+  }
+
+  revalidatePath('/', 'layout')
+  redirect('/login')
+}

@@ -1,7 +1,9 @@
+
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
 import RegistrarSW from "./componentes/RegistrarSW";
+import { cerrarSesion } from "./actions/AuthActions";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,18 +28,47 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col">
 
-        <header>
-          <h1>Hola Mundo</h1>
+        <header className="bg-gray-800 text-white p-5">
 
-          <nav>
-            <Link href="/">INICIO</Link>
-            <Link href="/productos">PRODUCTOS</Link>
-            <Link href="/productos">SERVICIOS</Link>
-            <Link href="/contactos">CONTACTITOS</Link>
-            <Link href="/login">LOGIN</Link>
+          <h1 className="text-2xl font-bold mb-4">
+            Hola Mundo
+          </h1>
+
+          <nav className="flex flex-wrap items-center gap-2">
+
+            <Link href="/inicio" className="px-4 py-2 bg-gray-700 rounded hover:bg-blue-600">
+              INICIO
+            </Link>
+
+            <Link href="/productos" className="px-4 py-2 bg-gray-700 rounded hover:bg-blue-600">
+              PRODUCTOS
+            </Link>
+
+            <Link href="/productos" className="px-4 py-2 bg-gray-700 rounded hover:bg-blue-600">
+              SERVICIOS
+            </Link>
+
+            <Link href="/contactos" className="px-4 py-2 bg-gray-700 rounded hover:bg-blue-600">
+              CONTACTITOS
+            </Link>
+
+            <Link href="/login" className="px-4 py-2 bg-gray-700 rounded hover:bg-blue-600">
+              LOGIN
+            </Link>
+
+            <form action={cerrarSesion}>
+              <button
+                type="submit"
+                className="px-4 py-2 bg-red-600 rounded hover:bg-red-700"
+              >
+                CERRAR SESIÓN
+              </button>
+            </form>
 
           </nav>
+
           <RegistrarSW/>
+
         </header>
 
         {children}

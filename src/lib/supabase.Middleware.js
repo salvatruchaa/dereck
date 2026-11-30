@@ -9,7 +9,7 @@ export async function updateSession(request) {
   // Se crea un cliente nuevo en cada petición para evitar compartir estado entre usuarios
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
     {
       cookies: {
         getAll() {
@@ -37,13 +37,15 @@ export async function updateSession(request) {
  
   // IMPORTANTE: No colocar código pesado entre createServerClient y la lectura del usuario/claims
   const { data: { user } } = await supabase.auth.getUser()
+  const pathname = request.nextUrl.pathname
+  const isPublicRoute =
+    pathname === '/login' ||
+    pathname.startsWith('/login/') ||
+    pathname === '/auth' ||
+    pathname.startsWith('/auth/')
  
   // Protección de rutas: Redirige a /login si no hay usuario autenticado
-  if (
-    !user &&
-    !request.nextUrl.pathname.startsWith('/login') &&
-    !request.nextUrl.pathname.startsWith('/auth')
-  ) {
+  if (!user && !isPublicRoute) {
     const url = request.nextUrl.clone()
     url.pathname = '/login'
     return NextResponse.redirect(url)
